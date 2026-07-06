@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Pets — PawHome</title>
+    <meta name="description" content="Browse all available pets for adoption. Filter by species, breed, and location." />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="alternate icon" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="nav-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">🐾</span>
+                PawHome
+            </a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html" class="active">Browse Pets</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="browse.html?favorites=1">Favorites</a>
+                <a href="browse.html" class="btn btn-primary">Adopt Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="wrap">
+                <h1 id="page-title">Browse All Pets</h1>
+                <p id="page-subtitle">Find your perfect companion from our verified shelter partners.</p>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <button class="filters-toggle-btn" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <span>Filters</span>
+            </button>
+        </div>
+
+        <div class="filters-overlay" id="filters-overlay"></div>
+
+        <div class="wrap browse-layout">
+            <aside class="filters-panel" id="filters-panel" aria-label="Filter pets">
+                <div class="filters-panel-head">
+                    <h3>Filters</h3>
+                    <button class="filters-close-btn" id="filters-close" aria-label="Close filters">&times;</button>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-species">Species</label>
+                    <select id="filter-species">
+                        <option value="">All Species</option>
+                        <option value="Dog">Dogs</option>
+                        <option value="Cat">Cats</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-query">Search</label>
+                    <input type="text" id="filter-query" placeholder="Name, breed, city..." />
+                </div>
+
+                <div class="filter-group">
+                    <label>Location</label>
+                    <div class="filter-chips" id="location-chips">
+                        <button class="chip active" data-location="">All</button>
+                        <button class="chip" data-location="Lahore">Lahore</button>
+                        <button class="chip" data-location="Karachi">Karachi</button>
+                        <button class="chip" data-location="Islamabad">Islamabad</button>
+                        <button class="chip" data-location="Rawalpindi">Rawalpindi</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Show</label>
+                    <div class="filter-chips">
+                        <button class="chip active" id="show-all-btn">All Pets</button>
+                        <button class="chip" id="show-fav-btn">♥ Favorites</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline btn-block" id="clear-filters">Clear Filters</button>
+            </aside>
+
+            <section aria-label="Pet results">
+                <div class="results-header">
+                    <p class="results-count">Showing <strong id="results-count">0</strong> pets</p>
+                </div>
+                <div class="pet-grid" id="browse-grid"></div>
+                <div class="empty-state" id="empty-state" hidden>
+                    <div class="empty-state-icon" aria-hidden="true">🐾</div>
+                    <h3>No pets found</h3>
+                    <p>Try adjusting your filters or search terms.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">🐾 PawHome</div>
+                    <p class="footer-brand-desc">Connecting loving families with pets in need across Pakistan. Every adoption saves a life.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="browse.html">Browse Pets</a>
+                    <a href="browse.html?species=Dog">Dogs</a>
+                    <a href="browse.html?species=Cat">Cats</a>
+                    <a href="browse.html?favorites=1">Favorites</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="index.html#how-it-works">How It Works</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Adoption Guide</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 PawHome — Made with ❤️ for pets everywhere</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="pet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-image-wrap">
+                <button class="modal-close" aria-label="Close dialog">&times;</button>
+                <img class="modal-image" src="" alt="" />
+            </div>
+            <div class="modal-body">
+                <h2 id="modal-title"></h2>
+                <p class="modal-meta"></p>
+                <p class="modal-desc"></p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary modal-fav-btn">♡ Add to Favorites</button>
+                    <a href="#" class="btn btn-accent">Contact Shelter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

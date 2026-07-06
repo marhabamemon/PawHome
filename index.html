@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawHome — Find Your Forever Friend</title>
+    <meta name="description" content="Adopt loving pets from shelters near you. Browse dogs, cats, and more — every pet is vet-checked and ready for a loving home." />
+    <meta property="og:title" content="PawHome — Find Your Forever Friend" />
+    <meta property="og:description" content="Adopt loving pets from shelters near you." />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="alternate icon" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="nav-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">🐾</span>
+                PawHome
+            </a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="browse.html">Browse Pets</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="browse.html?favorites=1">Favorites</a>
+                <a href="browse.html" class="btn btn-primary">Adopt Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="hero-blob hero-blob-1"></div>
+                <div class="hero-blob hero-blob-2"></div>
+                <div class="hero-grid-pattern"></div>
+            </div>
+            <div class="wrap hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        500+ pets adopted this year
+                    </span>
+                    <h1>Find Your <span class="hero-highlight">Furry</span> Best Friend</h1>
+                    <p class="hero-lede">Every pet is vet-checked, vaccinated, and ready for a loving home. Your perfect companion is waiting — start today.</p>
+
+                    <form class="search-bar" id="hero-search" action="browse.html" method="get">
+                        <select name="species" aria-label="Filter by species">
+                            <option value="">Any Species</option>
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                        </select>
+                        <input type="text" name="q" placeholder="Search by name or breed..." aria-label="Search pets" />
+                        <button type="submit" class="btn btn-primary">
+                            <span>Search</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+                        </button>
+                    </form>
+
+                    <div class="hero-trust">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Vet Checked</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Vaccinated</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 120+ Shelters</span>
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <div class="hero-frame">
+                        <div class="hero-slideshow" id="hero-slideshow" aria-label="Featured adoptable dogs">
+                            <div class="hero-slide active" data-caption="Buddy — Golden Retriever">
+                                <img src="images/dog-buddy.jpg" alt="Buddy, a happy golden retriever" width="600" height="720" />
+                            </div>
+                            <div class="hero-slide" data-caption="Max — Beagle Pup">
+                                <img src="images/dog-max.jpg" alt="Max, an adventurous beagle" width="600" height="720" loading="lazy" />
+                            </div>
+                            <div class="hero-slide" data-caption="Daisy — Labrador Mix">
+                                <img src="images/dog-daisy.jpg" alt="Daisy, a gentle labrador mix" width="600" height="720" loading="lazy" />
+                            </div>
+                            <div class="hero-slide" data-caption="Charlie — Poodle">
+                                <img src="images/dog-charlie.jpg" alt="Charlie, a smart poodle" width="600" height="720" loading="lazy" />
+                            </div>
+                            <div class="hero-slide-overlay"></div>
+                            <p class="hero-slide-caption" id="hero-caption">Buddy — Golden Retriever</p>
+                        </div>
+                        <div class="hero-slide-dots" role="tablist" aria-label="Slideshow navigation">
+                            <button class="hero-dot active" data-index="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+                            <button class="hero-dot" data-index="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+                            <button class="hero-dot" data-index="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+                            <button class="hero-dot" data-index="3" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+                        </div>
+                    </div>
+                    <div class="hero-badge">
+                        <div class="hero-badge-icon" aria-hidden="true">🐕</div>
+                        <div>
+                            <strong>Adopt Today</strong>
+                            <span>Free health check included</span>
+                        </div>
+                    </div>
+                    <div class="hero-float-card">
+                        <span class="hero-float-num">4.9★</span>
+                        <span class="hero-float-label">Trusted by 500+ families</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap stats-section" aria-label="Platform statistics">
+            <div class="stats-grid reveal">
+                <div class="stagger-1"><div class="stat-num" data-target="500">0</div><div>Pets Adopted</div></div>
+                <div class="stagger-2"><div class="stat-num" data-target="120">0</div><div>Shelters</div></div>
+                <div class="stagger-3"><div class="stat-num" data-target="32">0</div><div>Cities</div></div>
+                <div class="stagger-4"><div class="stat-num" data-suffix="★" data-decimals="1" data-target="4.9">0</div><div>Rating</div></div>
+            </div>
+        </section>
+
+        <section class="section wrap" id="featured">
+            <div class="section-head reveal">
+                <span class="section-tag">Featured</span>
+                <h2>Meet Our New Friends</h2>
+                <p>These adorable companions are waiting for their forever homes. Could one of them be yours?</p>
+            </div>
+            <div class="pet-grid" data-pets="buddy,luna,rocky,milo,daisy,whiskers"></div>
+        </section>
+
+        <section class="section how-section" id="how-it-works">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="section-tag">Simple Process</span>
+                    <h2>How Adoption Works</h2>
+                    <p>Three easy steps to bring your new best friend home.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card reveal stagger-1">
+                        <div class="step-num">1</div>
+                        <div class="step-icon" aria-hidden="true">🔍</div>
+                        <h3>Browse &amp; Search</h3>
+                        <p>Explore our catalog of lovable pets. Filter by species, breed, or location to find your perfect match.</p>
+                    </div>
+                    <div class="step-card reveal stagger-2">
+                        <div class="step-num">2</div>
+                        <div class="step-icon" aria-hidden="true">💬</div>
+                        <h3>Connect &amp; Meet</h3>
+                        <p>Reach out to the shelter, schedule a visit, and spend time getting to know your potential companion.</p>
+                    </div>
+                    <div class="step-card reveal stagger-3">
+                        <div class="step-num">3</div>
+                        <div class="step-icon" aria-hidden="true">🏠</div>
+                        <h3>Welcome Home</h3>
+                        <p>Complete the adoption paperwork and bring your new furry friend home to start your life together.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section wrap">
+            <div class="section-head reveal">
+                <span class="section-tag">Happy Families</span>
+                <h2>Stories From Our Community</h2>
+                <p>Real stories from families who found their perfect companion through PawHome.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal stagger-1">
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote>"Buddy changed our lives completely. The adoption process was smooth and the team was incredibly supportive."</blockquote>
+                    <div class="testimonial-author">
+                        <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah Ahmed" width="44" height="44" />
+                        <div>
+                            <strong>Sarah Ahmed</strong>
+                            <span>Adopted Buddy · Lahore</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal stagger-2">
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote>"Luna is the sweetest cat. PawHome made finding her so easy — I couldn't imagine life without her now."</blockquote>
+                    <div class="testimonial-author">
+                        <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ali Khan" width="44" height="44" />
+                        <div>
+                            <strong>Ali Khan</strong>
+                            <span>Adopted Luna · Karachi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal stagger-3">
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote>"Rocky is loyal, smart, and the best guard dog we could ask for. Thank you PawHome for connecting us!"</blockquote>
+                    <div class="testimonial-author">
+                        <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Fatima Noor" width="44" height="44" />
+                        <div>
+                            <strong>Fatima Noor</strong>
+                            <span>Adopted Rocky · Islamabad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section wrap">
+            <div class="cta-banner reveal">
+                <h2>Ready to Change a Life?</h2>
+                <p>Thousands of pets are waiting for someone like you. Start browsing today.</p>
+                <a href="browse.html" class="btn">Browse All Pets</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">🐾 PawHome</div>
+                    <p class="footer-brand-desc">Connecting loving families with pets in need across Pakistan. Every adoption saves a life.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="browse.html">Browse Pets</a>
+                    <a href="browse.html?species=Dog">Dogs</a>
+                    <a href="browse.html?species=Cat">Cats</a>
+                    <a href="browse.html?favorites=1">Favorites</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Partner Shelters</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Adoption Guide</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 PawHome — Made with ❤️ for pets everywhere</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="pet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-image-wrap">
+                <button class="modal-close" aria-label="Close dialog">&times;</button>
+                <img class="modal-image" src="" alt="" />
+            </div>
+            <div class="modal-body">
+                <h2 id="modal-title"></h2>
+                <p class="modal-meta"></p>
+                <p class="modal-desc"></p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary modal-fav-btn">♡ Add to Favorites</button>
+                    <a href="browse.html" class="btn btn-outline">View All Pets</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
